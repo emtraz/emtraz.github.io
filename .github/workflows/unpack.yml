@@ -1,0 +1,20 @@
+name: Unpack site
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ -f site.zip.001 ] || exit 0
+          cat site.zip.0* > /tmp/site.zip
+          echo "b3b7e03a7eb6da3f15c92b31302086a0b7206b74890f82e3b9f0a165e0ade6d5  /tmp/site.zip" | sha256sum -c
+          unzip -oq /tmp/site.zip -d .
+          rm site.zip.0*
+          git config user.name "emtraz"
+          git config user.email "344183936+emtraz@users.noreply.github.com"
+          git add -A
+          git commit -m "Add portfolio site"
+          git push
