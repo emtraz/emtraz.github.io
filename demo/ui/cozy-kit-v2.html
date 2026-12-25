@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy catalog UI v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#7fd3b8;--mintD:#4fae92;--mintDD:#2f7f68;--pink:#ff9fb6;--pinkD:#e0748f;--butter:#ffe08a;--butterD:#e5b84e;--cream:#fff6e8;--creamD:#efdcc0;--ink:#4a3328;--inkS:#8a6a58;
+ --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ --weave:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);
+ --spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d1722}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;font-family:Nunito,sans-serif;color:var(--ink)}
+.plate{position:absolute;inset:-12px;background:url(../renders/plate-cozy.png) center/cover;filter:blur(5px) saturate(1.05) brightness(.86)}
+.plate::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 52%,rgba(255,236,200,.28),transparent 70%),linear-gradient(90deg,rgba(40,20,40,.35),transparent 55%)}
+
+/* --- fabric primitives --- */
+.quilt{background:
+  var(--noise),
+  repeating-linear-gradient(45deg,transparent 0 33px,rgba(30,90,70,.28) 33px 34px,rgba(255,255,255,.22) 34px 35px,transparent 35px 48px),
+  repeating-linear-gradient(-45deg,transparent 0 33px,rgba(30,90,70,.28) 33px 34px,rgba(255,255,255,.22) 34px 35px,transparent 35px 48px),
+  radial-gradient(120% 90% at 30% 0%,#a4e6cf,var(--mint) 45%,#62bfa1);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -6px 14px rgba(20,70,55,.35),0 18px 40px rgba(30,10,30,.45),0 4px 0 #3f9a7e}
+.stitch{position:absolute;inset:9px;border:2.5px dashed rgba(255,255,255,.75);border-radius:inherit;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+.linen{background:var(--noise),var(--weave),linear-gradient(170deg,#fffaf1,var(--cream) 60%,#f6e6cc)}
+
+/* coins */
+.coin{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-4px;background:radial-gradient(circle at 35% 30%,#fff3b8,#f3c64c 45%,#b9862a 100%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 0 rgba(0,0,0,.25);position:relative}
+.coin::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid rgba(160,110,30,.55)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wallet{position:absolute;left:150px;top:16px;height:46px;padding:0 20px 0 12px;border-radius:23px;display:flex;align-items:center;gap:10px;font:800 21px Nunito;color:var(--ink);box-shadow:0 6px 0 var(--creamD),0 10px 20px rgba(0,0,0,.3)}
+.wallet .coin{width:28px;height:28px}
+.wallet .plus{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font:700 22px/30px Fredoka;text-align:center;box-shadow:0 3px 0 var(--pinkD);margin-left:6px}
+
+/* catalog */
+.cat{position:absolute;left:36px;top:78px;width:724px;height:604px;border-radius:38px}
+.label{position:absolute;left:58px;top:62px;padding:10px 28px 12px;border-radius:16px;transform:rotate(-3deg);z-index:3;
+  background:var(--noise),radial-gradient(circle at 30% 20%,#ffc2d0,var(--pink));font:700 30px Fredoka;color:#fff;text-shadow:0 2px 0 var(--pinkD);
+  box-shadow:0 5px 0 var(--pinkD),0 10px 18px rgba(0,0,0,.25)}
+.label::before{content:"";position:absolute;inset:5px;border:2px dashed rgba(255,255,255,.8);border-radius:12px}
+.search{position:absolute;right:34px;top:30px;width:270px;height:44px;border-radius:22px;padding:0 18px 0 44px;display:flex;align-items:center;font:700 16px Nunito;color:var(--inkS);box-shadow:inset 0 3px 6px rgba(90,60,30,.18),0 2px 0 rgba(255,255,255,.5)}
+.search::before{content:"";position:absolute;left:17px;top:13px;width:13px;height:13px;border:3px solid var(--inkS);border-radius:50%}
+.search::after{content:"";position:absolute;left:31px;top:28px;width:8px;height:3px;background:var(--inkS);transform:rotate(45deg);border-radius:2px}
+
+.tabs{position:absolute;left:22px;top:96px;display:flex;flex-direction:column;gap:12px}
+.tab{position:relative;width:70px;height:70px;border-radius:20px;cursor:pointer;transition:transform .35s var(--spring);box-shadow:0 4px 0 var(--creamD),0 6px 10px rgba(0,0,0,.18)}
+.tab img{position:absolute;inset:6px;width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.tab::after{content:"";position:absolute;inset:5px;border:2px dashed rgba(138,106,88,.45);border-radius:15px}
+.tab:hover{transform:translateX(5px) rotate(-3deg)}
+.tab.sel{background:var(--noise),radial-gradient(circle at 30% 20%,#fff2bf,var(--butter));box-shadow:0 4px 0 var(--butterD),0 8px 14px rgba(0,0,0,.25);transform:translateX(10px)}
+.tab.sel::after{border-color:rgba(255,255,255,.85)}
+.tab .tip{position:absolute;left:84px;top:20px;white-space:nowrap;padding:4px 12px;border-radius:10px;background:var(--ink);color:#fff;font:700 14px Nunito;opacity:0;transform:translateX(-6px);transition:.25s var(--spring);pointer-events:none}
+.tab:hover .tip,.tab.sel .tip{opacity:1;transform:none}
+
+.grid{position:absolute;left:118px;top:96px;width:580px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{position:relative;height:208px;border-radius:24px;cursor:pointer;transition:transform .35s var(--spring),box-shadow .2s;box-shadow:0 5px 0 var(--creamD),0 10px 16px rgba(20,60,45,.25)}
+.card::after{content:"";position:absolute;inset:6px;border:2px dashed rgba(138,106,88,.38);border-radius:19px;pointer-events:none}
+.card .pic{position:absolute;left:0;right:0;top:2px;height:120px;display:grid;place-items:center}
+.card .pic::before{content:"";position:absolute;bottom:10px;left:28%;right:28%;height:12px;border-radius:50%;background:rgba(90,60,30,.18);filter:blur(3px)}
+.card img{position:relative;width:118px;height:118px;object-fit:contain;transition:transform .45s var(--spring)}
+.card .nm{position:absolute;left:14px;right:12px;top:122px;font:600 16px/1.12 Fredoka;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{position:absolute;left:14px;bottom:16px;font:800 15px Nunito;display:flex;align-items:center;gap:6px}
+.card .pr .coin{width:18px;height:18px}
+.card .tag{position:absolute;right:12px;bottom:13px;font:800 11px Nunito;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;background:var(--mint);color:#fff}
+.card:hover,.card.hov{transform:translateY(-6px) rotate(-1.2deg)}
+.card:hover img,.card.hov img{transform:scale(1.08) rotate(-3deg)}
+.card.sel{box-shadow:0 0 0 4px var(--butter),0 0 0 8px rgba(255,255,255,.55),0 5px 0 8px var(--butterD),0 16px 24px rgba(20,60,45,.35);transform:translateY(-4px)}
+.card.sel::before{content:"✓";position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;z-index:2;background:var(--pink);color:#fff;font:700 18px/30px Fredoka;text-align:center;box-shadow:0 3px 0 var(--pinkD)}
+.card.locked{cursor:not-allowed}.card.locked img{filter:grayscale(.9) brightness(.85) opacity(.65)}
+.card.locked .lock{position:absolute;left:50%;top:56px;transform:translateX(-50%);padding:5px 12px;border-radius:12px;background:var(--ink);color:#fff;font:800 13px Nunito;white-space:nowrap}
+.card.sold img{opacity:.35}
+.card.sold .stamp{position:absolute;left:50%;top:60px;transform:translateX(-50%) rotate(-12deg);padding:4px 12px;border:3px solid var(--pinkD);border-radius:10px;color:var(--pinkD);font:700 17px Fredoka;letter-spacing:.04em;background:rgba(255,246,232,.85)}
+.foot{position:absolute;left:118px;right:30px;bottom:28px;display:flex;align-items:center;gap:10px}
+.chip{height:40px;padding:0 18px;border-radius:20px;display:flex;align-items:center;font:800 15px Nunito;color:var(--ink);background:rgba(255,246,232,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.4);cursor:pointer}
+.chip.on{background:var(--cream);box-shadow:0 3px 0 var(--creamD)}
+.pager{margin-left:auto;display:flex;align-items:center;gap:10px;font:800 16px Nunito;color:#fff;text-shadow:0 2px 0 var(--mintDD)}
+.arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka;color:var(--ink);box-shadow:0 4px 0 var(--creamD);cursor:pointer;transition:transform .3s var(--spring)}
+.arrow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--creamD)}
+
+/* focal preview */
+.stagearea{position:absolute;left:770px;top:30px;width:500px;height:470px}
+.halo{position:absolute;left:40px;top:40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,242,214,.75),rgba(255,226,190,.25) 55%,transparent 70%)}
+.pedestal{position:absolute;left:75px;top:338px;width:350px;height:64px;border-radius:50%;background:var(--noise),radial-gradient(ellipse at 50% 35%,#fff7ea,#f0d9b8 70%);box-shadow:0 10px 0 #d9bb92,0 22px 30px rgba(40,20,30,.45)}
+.pedestal::after{content:"";position:absolute;inset:7px 14px;border-radius:50%;border:2px dashed rgba(138,106,88,.4)}
+.hero{position:absolute;left:20px;top:10px;width:460px;height:400px;object-fit:contain;filter:drop-shadow(0 18px 14px rgba(60,30,30,.35));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.q-still .hero{animation:none}
+.info{position:absolute;left:800px;top:500px;width:440px;height:192px;border-radius:30px;padding:20px 26px}
+.info::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(138,106,88,.4);border-radius:23px;pointer-events:none}
+.info{box-shadow:0 6px 0 var(--creamD),0 18px 30px rgba(30,10,30,.4)}
+.info h1{font:700 39px/1 Fredoka;letter-spacing:-.01em}
+.info .meta{margin-top:6px;font:700 15px Nunito;color:var(--inkS)}
+.sw{position:absolute;left:26px;bottom:26px;display:flex;gap:10px}
+.sw i{width:38px;height:38px;border-radius:50%;cursor:pointer;background:var(--noise),var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 2px 0 rgba(0,0,0,.15);position:relative;transition:transform .3s var(--spring)}
+.sw i::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.7)}
+.sw i.sel{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink);transform:scale(1.08)}
+.sw i:hover{transform:scale(1.14)}
+.buy{position:absolute;right:24px;bottom:22px;height:62px;padding:0 24px 0 26px;border-radius:22px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  background:var(--noise),linear-gradient(#ffeaa8,var(--butter));font:700 24px Fredoka;color:var(--ink);box-shadow:0 7px 0 var(--butterD),0 12px 18px rgba(120,80,20,.3);transition:transform .12s,box-shadow .12s}
+.buy::after{content:"";position:absolute;inset:5px;border:2px dashed rgba(138,106,88,.45);border-radius:17px}
+.buy:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--butterD),0 14px 20px rgba(120,80,20,.3)}
+.buy:active,.buy.press{transform:translateY(6px);box-shadow:0 1px 0 var(--butterD),0 4px 8px rgba(120,80,20,.3)}
+.buy .sep{width:2px;height:30px;background:rgba(138,106,88,.35)}
+.buy .num{display:flex;align-items:center;gap:7px;font:800 21px Nunito}
+.rot{position:absolute;left:1160px;top:60px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 26px Fredoka;color:var(--ink);box-shadow:0 4px 0 var(--creamD),0 8px 14px rgba(0,0,0,.25)}
+
+/* phone landscape */
+.phone .cat{left:24px;top:70px;width:860px;height:626px}
+.phone .grid{left:132px;width:700px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.phone .card{height:212px}.phone .foot .chip{display:none}.phone .card:nth-child(n+7){display:none}
+.phone .card .nm{font-size:19px;top:124px}.phone .card .pr{font-size:19px}
+.phone .card img{width:120px;height:120px}
+.phone .tab{width:88px;height:88px}.phone .tab img{width:76px;height:76px}.phone .tabs{gap:14px;top:100px}.phone .tab:nth-child(5){display:none}
+.phone .search{display:none}
+.phone .chip{height:56px;font-size:19px;padding:0 22px}.phone .arrow{width:60px;height:60px}
+.phone .stagearea{left:900px;top:10px;width:640px;height:470px}
+.phone .hero{left:70px}.phone .halo{left:110px}.phone .pedestal{left:145px}
+.phone .info{left:910px;top:470px;width:620px;height:228px}
+.phone .info h1{font-size:46px}.phone .info .meta{font-size:19px}
+.phone .sw i{width:56px;height:56px}
+.phone .buy{height:84px;font-size:30px;padding:0 30px}
+.phone .rot{left:1460px;width:84px;height:84px}
+.phone .wallet{height:58px;font-size:26px;border-radius:29px}
+.baking .sw i.sel{box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 2px 0 rgba(0,0,0,.15)!important;transform:none!important}
+</style></head>
+<body><div id="stage">
+<div class="plate" data-bake="plate" data-keep></div>
+
+<div class="wallet linen" data-node="Wallet" data-bake="wallet"><span class="coin" data-bake="coin"></span><span class="num" id="coins">12,480</span><span class="plus" data-bake="plus" data-keep>+</span></div>
+
+<div class="cat quilt" data-node="Catalog" data-bake="catalog"><div class="stitch deco"></div>
+  <div class="search linen" data-bake="search">Search sofas, lamps…</div>
+  <div class="tabs" data-group>
+    <div class="tab linen sel" data-item data-node="Tab1" data-bake="tab-sel"><img src="../renders/cozy-1.png" alt=""><span class="tip" data-skip>Seating</span></div>
+    <div class="tab linen" data-item data-node="Tab2" data-bake="tab"><img src="../renders/cozy-3.png" alt=""><span class="tip" data-skip>Beds</span></div>
+    <div class="tab linen" data-item data-node="Tab3" data-bake="tab"><img src="../renders/cozy-4.png" alt=""><span class="tip" data-skip>Lighting</span></div>
+    <div class="tab linen" data-item data-node="Tab4" data-bake="tab"><img src="../renders/cozy-7.png" alt=""><span class="tip" data-skip>Plants</span></div>
+    <div class="tab linen" data-item data-node="Tab5" data-bake="tab"><img src="../renders/cozy-6.png" alt=""><span class="tip" data-skip>Rugs + decor</span></div>
+  </div>
+  <div class="grid" data-group id="grid">
+    <div class="card linen sel" data-item data-node="Card1" data-bake="card-sel" data-n="1" data-name="Cloud Sofa" data-meta="7 studs · seats 3 · mint velvet" data-p="1,250"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-1.png" alt=""></div><div class="nm">Cloud Sofa</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">1,250</span></div><span class="tag" data-bake="tag">new</span></div>
+    <div class="card linen hov" data-item data-node="Card2" data-bake="card" data-n="2" data-name="Strawberry Armchair" data-meta="3.5 studs · seed-dot velvet" data-p="640"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-2.png" alt=""></div><div class="nm">Strawberry Armchair</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">640</span></div></div>
+    <div class="card linen locked" data-item data-node="Card3" data-bake="card" data-n="3"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-3.png" alt=""></div><span class="lock" data-bake="lockpill">🔒 Reach Lv 12</span><div class="nm">Sky Nap Bed</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">2,100</span></div></div>
+    <div class="card linen" data-item data-node="Card4" data-bake="card" data-n="4" data-name="Butter Floor Lamp" data-meta="6.5 studs · warm glow · brass" data-p="380"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-4.png" alt=""></div><div class="nm">Butter Floor Lamp</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">380</span></div></div>
+    <div class="card linen" data-item data-node="Card5" data-bake="card" data-n="5" data-name="Grandma’s Extra-Tall Book Nook" data-meta="5 studs · 40 books · oak" data-p="900"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-5.png" alt=""></div><div class="nm">Grandma’s Extra-Tall Book Nook</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">900</span></div></div>
+    <div class="card linen sold" data-item data-node="Card6" data-bake="card" data-n="6"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-6.png" alt=""></div><span class="stamp" data-bake="stamp" data-keep>SOLD OUT</span><div class="nm">Round Knit Rug</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">450</span></div></div>
+    <div class="card linen" data-item data-node="Card7" data-bake="card" data-n="7" data-name="Potted Monstera" data-meta="3 studs · terracotta pot" data-p="220"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-7.png" alt=""></div><div class="nm">Potted Monstera</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">220</span></div><span class="tag" data-bake="tag">hot</span></div>
+    <div class="card linen" data-item data-node="Card8" data-bake="card" data-n="8" data-name="Mushroom Side Table" data-meta="2.5 studs · comes with a mug" data-p="310"><div class="pic" data-bake="picshadow"><img src="../renders/cozy-8.png" alt=""></div><div class="nm">Mushroom Side Table</div><div class="pr"><span class="coin" data-bake="coin"></span><span class="num">310</span></div></div>
+  </div>
+  <div class="foot">
+    <span class="chip on" data-node="Chip1" data-bake="chip-on">Newest</span><span class="chip" data-node="Chip2" data-bake="chip">Price</span><span class="chip" data-node="Chip3" data-bake="chip">Colour</span>
+    <div class="pager"><span class="arrow linen" data-node="PrevPage" data-bake="arrow">‹</span><span class="num">1 / 6</span><span class="arrow linen" data-node="NextPage" data-bake="arrow">›</span></div>
+  </div>
+</div>
+<div class="label" data-node="Label" data-bake="label">Furniture</div>
+
+<div class="stagearea"><div class="halo" data-bake="halo"></div><div class="pedestal" data-bake="pedestal"></div><img class="hero" id="hero" src="../renders/cozy-1.png" alt=""></div>
+<div class="rot linen" data-node="Rotate" data-bake="rot" data-keep>⟳</div>
+<div class="info linen" data-node="Info" data-bake="info">
+  <h1 id="nm">Cloud Sofa</h1><div class="meta" id="meta">7 studs · seats 3 · mint velvet</div>
+  <div class="sw" data-group><i class="sel" data-item data-node="Swatch1" data-bake="sw1" data-keep style="--c:#7fd3b8"></i><i data-item data-node="Swatch2" data-bake="sw2" data-keep style="--c:#ff9fb6"></i><i data-item data-node="Swatch3" data-bake="sw3" data-keep style="--c:#9fd4ff"></i><i data-item data-node="Swatch4" data-bake="sw4" data-keep style="--c:#ffe08a"></i></div>
+  <div class="buy" data-node="Buy" data-bake="buy">Place it<span class="sep" data-bake="sep"></span><span class="num"><span class="coin" data-bake="coin"></span><span id="pr">1,250</span></span></div>
+</div>
+</div>
+<script src="v2-base.js"></script>
+<script>
+document.getElementById('grid').addEventListener('pick',e=>{const d=e.detail.dataset;if(!d.name)return;
+  const h=document.getElementById('hero');h.animate([{transform:'scale(.85) translateY(20px)',opacity:.2},{transform:'scale(1.04)',opacity:1,offset:.7},{transform:'none'}],{duration:420,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  h.src=`../renders/cozy-${d.n}.png`;nm.textContent=d.name;meta.textContent=d.meta;pr.textContent=d.p});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>document.querySelector('.card.hov')?.classList.remove('hov')));
+</script>
+</body></html>

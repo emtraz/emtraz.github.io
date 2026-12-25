@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>emtraz — Full-Stack Roblox Developer</title>
+<meta name="description" content="Full-stack Roblox developer: scripting, 3D modeling and UI design. Worked on Dress My Room, A Very Deep Pool and The Pit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#02040a; --panel:#070c18; --panel2:#0c1428;
+  --blue:#1a5cff; --bright:#3d7bff; --deep:#0a2680; --sky:#7fb0ff; --edge:#1c47c9;
+  --text:#e9f0ff; --muted:#8fa3cf;
+  --display:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --body:Nunito,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{overflow-x:clip}
+body{background:var(--black);color:var(--text);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.disp{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;color:#fff}
+.stud{background-image:radial-gradient(circle at 50% 50%,rgba(61,123,255,.16) 0 9px,transparent 10px);background-size:44px 44px}
+.grid-bg{background-image:linear-gradient(rgba(61,123,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(61,123,255,.08) 1px,transparent 1px);background-size:40px 40px}
+
+.btn{display:inline-block;padding:15px 26px;font:700 13px var(--display);letter-spacing:.04em;text-transform:uppercase;border:3px solid var(--bright);background:var(--blue);color:#fff;box-shadow:5px 5px 0 var(--deep);transition:.12s;cursor:pointer}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--deep)}
+.btn.ghost{background:var(--black);color:var(--sky)}
+
+/* nav */
+.bar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(2,4,10,.97);border-bottom:3px solid var(--edge)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.brand{font:900 17px var(--display);text-transform:uppercase;display:flex;align-items:center;gap:10px;letter-spacing:-.02em;color:#fff}
+.brand i{width:26px;height:26px;background:var(--blue);border:3px solid var(--sky);position:relative;display:block}
+.brand i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
+.bar nav{display:flex;gap:6px}
+.bar nav a{font:700 12px var(--display);text-transform:uppercase;padding:9px 14px;border:2px solid transparent;letter-spacing:.02em;color:var(--muted)}
+.bar nav a:hover{border-color:var(--edge);color:#fff;background:var(--panel2)}
+.bar .btn{padding:11px 18px;font-size:11px;white-space:nowrap}
+.bar .short{display:none}
+
+/* hero */
+.hero{background-color:var(--black);padding:64px 0 0;border-bottom:3px solid var(--edge);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(26,92,255,.28),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-bottom:84px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--blue);color:#fff;padding:9px 16px;margin-bottom:26px;border:2px solid var(--bright)}
+.pill b{width:9px;height:9px;background:#3dff8b;display:block;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(36px,5vw,74px)}
+.hero h1 .k{color:var(--bright)}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--sky)}
+.hero p{margin:28px 0 30px;font-size:19.5px;max-width:500px;color:var(--muted)}
+.hero p b{color:#fff;font-weight:800;border-bottom:3px solid var(--blue)}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.proof{margin-top:38px;display:inline-flex;align-items:stretch;border:3px solid var(--edge);background:var(--panel)}
+.proof strong{font:900 30px var(--display);color:#fff;padding:12px 20px;background:var(--blue);display:flex;align-items:center}
+.proof span{padding:10px 18px;font-size:14px;color:var(--muted);line-height:1.35;align-self:center}
+.proof span b{color:#fff;display:block}
+
+/* studio window */
+.stage{position:relative;padding:0 0 38px 20px}
+.studio{background:var(--panel);border:3px solid var(--edge);box-shadow:12px 12px 0 var(--deep);color:#c9d8f5;font:400 12px/1.6 var(--mono);transform:rotate(1deg)}
+.tbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--black);border-bottom:2px solid #16264f;font-size:11px;color:#8aa0cf}
+.tbar i{width:10px;height:10px;display:block;background:var(--blue)}.tbar i:nth-child(2){background:var(--sky)}.tbar i:nth-child(3){background:#fff}
+.tbar span{margin-left:8px}
+.tabs{display:flex;background:#050914;border-bottom:2px solid #16264f}
+.tabs span{padding:8px 16px;font-size:11px;color:#5d74a8;border-right:1px solid #16264f}
+.tabs span.on{background:var(--panel);color:var(--sky);box-shadow:inset 0 2px 0 var(--blue)}
+.sbody{display:grid;grid-template-columns:150px 1fr;min-height:262px}
+.explorer{border-right:2px solid #16264f;padding:10px 0;font-size:11px;background:#050914}
+.explorer div{padding:2px 12px;white-space:nowrap;color:#8aa0cf}
+.explorer .l1{padding-left:24px}
+.explorer .act{background:#0f2a6b;color:#fff}
+.explorer small{display:block;padding:0 12px 6px;color:#46598a;letter-spacing:.1em;font-size:10px}
+.editor{padding:12px 14px;overflow:hidden;position:relative}
+.code{white-space:pre}
+.code .ln{display:inline-block;width:24px;color:#34456f;user-select:none}
+.tk-k{color:#5b9bff}.tk-f{color:#bcd7ff}.tk-s{color:#7fe0ff}.tk-n{color:#fff}.tk-c{color:#4f6194}
+.out{border-top:2px solid #16264f;padding:8px 14px;font-size:11px;background:#050914;color:#5d74a8}
+.out b{color:#3dff8b;font-weight:400}
+.float{position:absolute;border:3px solid var(--bright);box-shadow:6px 6px 0 var(--deep);padding:12px 14px;z-index:3;background:var(--black)}
+.float h5{font:900 10px var(--display);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px;color:var(--sky)}
+.f-model{right:-14px;bottom:0;width:178px;transform:rotate(3deg)}
+.f-model svg{width:100%;height:64px;display:block}
+.f-ui{left:0;bottom:-8px;width:196px;transform:rotate(-2.5deg)}
+.f-ui .b1{height:12px;border:2px solid var(--sky);position:relative;margin-bottom:7px}.f-ui .b1 i{position:absolute;inset:0 34% 0 0;background:var(--blue)}
+.f-ui .r{display:flex;gap:6px}.f-ui .r span{flex:1;height:24px;border:2px solid var(--sky);background:var(--panel2)}.f-ui .r span:first-child{background:var(--sky)}.f-ui .r span:last-child{background:var(--blue)}
+
+/* ticker */
+.ticker{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;border-top:3px solid var(--bright);position:relative}
+.ticker div{display:inline-block;padding:15px 0;animation:tick 36s linear infinite;font:700 15px var(--display);text-transform:uppercase;letter-spacing:.02em}
+.ticker span{margin:0 22px}.ticker em{font-style:normal;color:var(--black)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.alt{background-color:var(--panel)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(32px,4.6vw,64px)}
+.sec-head h2 em{font-style:normal;color:var(--bright)}
+.sec-head p{max-width:380px;color:var(--muted)}
+.tagline{display:inline-block;font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;padding:6px 12px;margin-bottom:16px}
+
+/* craft */
+.disc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.d-card{background:var(--panel2);border:3px solid var(--edge);box-shadow:8px 8px 0 var(--deep);display:flex;flex-direction:column;transition:.15s}
+.d-card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--blue)}
+.d-top{padding:24px 26px 22px;border-bottom:3px solid var(--edge);position:relative;overflow:hidden}
+.d-card:nth-child(1) .d-top{background:var(--black)}
+.d-card:nth-child(2) .d-top{background:var(--deep)}
+.d-card:nth-child(3) .d-top{background:var(--blue)}
+.d-top small{font:700 11px var(--mono);letter-spacing:.1em;color:var(--sky)}
+.d-card:nth-child(3) .d-top small{color:#dbe8ff}
+.d-top h3{font-size:32px;margin-top:8px}
+.d-top svg{position:absolute;right:-6px;top:6px;width:84px;height:84px;opacity:.9}
+.d-body{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column}
+.d-body>p{color:var(--muted);margin-bottom:14px}
+.d-body ul{list-style:none;margin-bottom:20px}
+.d-body li{padding:9px 0 9px 28px;border-top:1px dashed #1c47c966;position:relative;font-weight:600;font-size:15.5px}
+.d-body li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;background:var(--blue);border:2px solid var(--sky)}
+.d-tools{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.d-tools span{font:400 11px var(--mono);padding:3px 8px;background:var(--black);border:1px solid var(--edge);color:var(--sky)}
+
+/* code showcase */
+.show{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.points{display:grid}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:22px 0;border-top:1px solid #16264f}
+.pt:last-child{border-bottom:1px solid #16264f}
+.pt .n{font:900 26px var(--display);color:var(--blue)}
+.pt h3{font:900 16px var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;color:#fff}
+.pt p{color:var(--muted);font-size:15.5px}
+.studio.big{transform:none;box-shadow:12px 12px 0 var(--deep);border-color:var(--blue)}
+.studio.big .code{font-size:12.5px;line-height:1.7}
+.studio.big .editor{padding:14px 16px}
+
+/* work */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{font:700 12px var(--display);text-transform:uppercase;letter-spacing:.03em;padding:11px 20px;border:3px solid var(--edge);background:var(--panel2);cursor:pointer;box-shadow:4px 4px 0 var(--deep);transition:.12s;color:var(--sky)}
+.filters button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}
+.filters button.on{background:var(--blue);color:#fff;border-color:var(--bright)}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+.proj{background:var(--panel2);border:3px solid var(--edge);box-shadow:8px 8px 0 var(--deep);display:flex;flex-direction:column;transition:.15s}
+.proj:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--blue)}
+.proj.hide{display:none}
+.proj.feat{grid-column:1/-1;flex-direction:row}
+.proj.feat:nth-child(even){flex-direction:row-reverse}
+.proj.feat .p-img{aspect-ratio:auto;flex:1.2;min-height:360px;border-bottom:0;border-right:3px solid var(--edge)}
+.proj.feat:nth-child(even) .p-img{border-right:0;border-left:3px solid var(--edge)}
+.proj.feat .p-body{flex:1;padding:34px}
+.proj.feat h3{font-size:34px}
+.p-img{aspect-ratio:16/9;border-bottom:3px solid var(--edge);position:relative;overflow:hidden;background-color:var(--deep)}
+.p-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj.feat .p-img img{object-fit:contain;z-index:1}
+.p-bg{position:absolute;inset:-24px;background:center/cover no-repeat;filter:blur(18px) brightness(.4) saturate(.8)}
+.p-img b{position:absolute;inset:0;display:grid;place-items:center;font:900 28px var(--display);text-transform:uppercase;color:#fff;text-align:center;padding:20px;letter-spacing:-.02em}
+.p-img .num{position:absolute;top:0;left:0;background:var(--black);color:var(--sky);font:700 12px var(--mono);padding:8px 14px;z-index:2}
+.p-img .star{position:absolute;top:0;right:0;background:var(--blue);color:#fff;font:900 11px var(--display);padding:8px 14px;z-index:2;text-transform:uppercase}
+.p-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.p-body h3{font:900 23px/1.05 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.p-body p{color:var(--muted)}
+.did{font-size:14.5px;border-left:4px solid var(--blue);padding-left:12px;color:var(--text)}
+.did b{font:700 10.5px var(--display);text-transform:uppercase;display:block;letter-spacing:.05em;color:var(--bright);margin-bottom:2px}
+.stack{font:400 12px var(--mono);color:#6f86bb;flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:700 11px var(--display);text-transform:uppercase;letter-spacing:.03em;padding:5px 10px;border:2px solid var(--edge)}
+.chip.Scripting{background:var(--black);color:var(--sky)}
+.chip.Modeling{background:var(--deep);color:#fff}
+.chip.UI{background:var(--blue);color:#fff;border-color:var(--bright)}
+.metrics{display:flex;border:2px solid var(--edge)}
+.metrics div{padding:10px 16px;border-right:2px solid var(--edge);flex:1}.metrics div:last-child{border:0}
+.metrics strong{display:block;font:900 24px var(--display);color:#fff}
+.metrics span{font-size:12px;color:var(--muted)}
+.p-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:3px solid var(--edge);font:700 12px var(--display);text-transform:uppercase;color:var(--muted)}
+.p-foot a{color:var(--bright)}.p-foot a:hover{text-decoration:underline}
+
+/* process */
+.band{background-color:var(--blue);border-block:3px solid var(--bright)}
+.band .tagline{background:var(--black);color:var(--sky)}
+.band .sec-head h2 em{color:var(--black)}
+.band .sec-head p{color:#dbe8ff}
+.stud.band{background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12) 0 9px,transparent 10px);background-size:44px 44px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr)}
+.pstep{padding:28px 24px 32px;border:3px solid var(--black);margin-left:-3px;background:var(--black);transition:.15s}
+.pstep:first-child{margin-left:0}
+.pstep:hover{background:var(--panel2)}
+.pstep .n{font:900 54px/1 var(--display);color:var(--blue)}
+.pstep h3{font:900 19px var(--display);text-transform:uppercase;margin:14px 0 8px;letter-spacing:-.01em;color:#fff}
+.pstep p{font-size:15.5px;color:var(--muted)}
+.pstep .tag{display:inline-block;margin-top:14px;font:400 11px var(--mono);background:var(--panel2);color:var(--sky);padding:3px 8px;border:1px solid var(--edge)}
+
+/* about */
+.about{display:grid;grid-template-columns:5fr 6fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:1;background-color:var(--deep);border:3px solid var(--bright);box-shadow:14px 14px 0 var(--blue);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait span{font:900 150px var(--display);color:#fff;letter-spacing:-.06em}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .cap{position:absolute;left:0;bottom:0;background:var(--black);color:var(--sky);font:400 11px var(--mono);padding:6px 12px}
+.about h2{font-size:clamp(32px,4.2vw,56px);margin-bottom:22px}
+.about h2 em{font-style:normal;color:var(--bright)}
+.about p{font-size:18.5px;max-width:560px;color:var(--muted)}
+.facts{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--edge);background:var(--panel2);max-width:560px}
+.facts div{padding:12px 16px;border-bottom:2px solid var(--edge);border-right:2px solid var(--edge);font-size:14.5px}
+.facts div:nth-child(2n){border-right:0}.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.facts div:nth-last-child(2):nth-child(even){border-bottom:2px solid var(--edge)}
+.facts b{display:block;font:700 10.5px var(--display);text-transform:uppercase;color:var(--bright);letter-spacing:.05em}
+.tools{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font:700 11px var(--display);text-transform:uppercase;padding:8px 13px;border:2px solid var(--edge);background:var(--panel2);color:var(--sky)}
+
+/* contact */
+.contact{padding:110px 0 50px;border-top:3px solid var(--edge)}
+.contact h2{font-size:clamp(30px,5.6vw,80px)}
+.contact .lead{margin:24px 0 40px;font-size:20px;color:var(--muted);max-width:560px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px}
+.cc{background:var(--panel2);border:3px solid var(--blue);box-shadow:8px 8px 0 var(--deep);padding:24px 26px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.cc:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--blue)}
+.cc small{font:700 11px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--sky)}
+.cc .val{font:700 19px var(--mono);word-break:break-all;color:#fff}
+.cc .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cc .btn{padding:10px 16px;font-size:11px;box-shadow:4px 4px 0 var(--deep)}
+.cc .btn.copied{background:#1fbf6a;border-color:#3dff8b}
+.foot{margin-top:90px;padding-top:22px;border-top:2px solid #16264f;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:#6f86bb}
+
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== cute layer ===== */
+body{font-weight:600}
+.disp{text-transform:lowercase;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+.stud{background-image:radial-gradient(circle,rgba(127,176,255,.2) 0 3px,transparent 4px);background-size:30px 30px}
+.stud.band{background-image:radial-gradient(circle,rgba(255,255,255,.22) 0 3px,transparent 4px);background-size:30px 30px}
+.grid-bg{background-image:radial-gradient(circle,rgba(127,176,255,.14) 0 2px,transparent 3px);background-size:26px 26px}
+.btn{border-radius:999px;text-transform:none;letter-spacing:.01em;font-size:16px;font-weight:600;padding:13px 28px}
+.bar .btn{font-size:14px;padding:10px 20px}
+.cc .btn{font-size:14px;padding:9px 18px}
+.bar{border-bottom-width:0;box-shadow:0 3px 0 var(--deep)}
+.brand{text-transform:lowercase;font-size:21px;font-weight:700}
+.brand i{border-radius:10px;transform:rotate(-8deg)}
+.brand i::after{border-radius:50%}
+.bar nav a{border-radius:999px;text-transform:lowercase;font-size:15px;font-weight:600}
+.pill,.tagline,.chip,.filters button,.d-tools span,.tools span,.pstep .tag,.p-img .star,.p-img .num{border-radius:999px;text-transform:none;letter-spacing:.01em}
+.pill{font-size:15px;font-weight:600;padding:9px 20px}
+.tagline{font-size:14px;font-weight:600;padding:6px 16px}
+.chip{font-size:13px;font-weight:600;padding:4px 13px}
+.filters button{font-size:15px;font-weight:600;padding:10px 24px}
+.tools span{font-size:14px;font-weight:600;padding:7px 16px}
+.p-img .num,.p-img .star{margin:12px;font-size:12px;padding:5px 12px}
+.hero h1{font-size:clamp(46px,6.4vw,96px)}
+.hero p{font-size:20px;font-weight:600}
+.sec-head h2{font-size:clamp(40px,5.4vw,76px)}
+.about h2{font-size:clamp(40px,5vw,68px)}
+.contact h2{font-size:clamp(38px,6.4vw,96px)}
+.d-top small{font-size:12px}
+.d-top h3{font-size:40px}
+.p-body h3{font-size:28px;text-transform:lowercase;letter-spacing:0;font-weight:700}
+.proj.feat h3{font-size:44px}
+.pt h3{font-size:19px;text-transform:lowercase;letter-spacing:0}
+.pstep h3{font-size:24px;text-transform:lowercase;letter-spacing:0}
+.pstep .n{font-weight:700}
+.did b,.metrics span{text-transform:none}
+.did b{font-size:13px;letter-spacing:0}
+.p-foot{font-size:14px;text-transform:none}
+.cc small{font-size:14px;text-transform:none;letter-spacing:0}
+.facts b{font-size:13px;text-transform:none;letter-spacing:0}
+.metrics strong{font-weight:700}
+.ticker div{text-transform:lowercase;font-size:20px;font-weight:600;padding:13px 0}
+.ticker em{color:#fff}
+/* rounded everything */
+.d-card,.proj,.cc{border-radius:30px;overflow:hidden}
+.studio{border-radius:22px;overflow:hidden}
+.float{border-radius:20px}
+.pstep{border-radius:28px;margin:0!important}
+.pipe{gap:16px}
+.pstep{border-color:var(--black)}
+.facts{border-radius:22px;overflow:hidden}
+.metrics{border-radius:16px;overflow:hidden}
+.portrait{border-radius:46% 54% 52% 48% / 52% 46% 54% 48%;box-shadow:12px 12px 0 var(--deep)}
+.portrait .cap{border-radius:999px;left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap}
+.d-body li::before{content:"♡";width:auto;height:auto;background:none;border:0;top:7px;color:var(--bright);font:400 17px/1 var(--body)}
+.d-body li{padding-left:30px}
+.d-card:hover,.proj:hover,.cc:hover{transform:translate(-3px,-5px) rotate(-.6deg)}
+.d-top{border-bottom-style:dashed}
+/* floating sparkles + hearts */
+.spark{position:absolute;pointer-events:none;color:var(--sky);animation:twinkle 3.4s ease-in-out infinite;z-index:1}
+.spark svg{display:block;width:100%;height:100%;fill:currentColor}
+@keyframes twinkle{50%{transform:scale(.55) rotate(25deg);opacity:.45}}
+.hero,#craft,#contact,#about{position:relative}
+.hero .wrap,#craft .wrap,#contact .wrap,#about .wrap{position:relative;z-index:2}
+.bubble{position:absolute;top:-30px;left:36px;z-index:5;background:#dbe8ff;color:var(--black);font:600 17px var(--display);padding:9px 20px;border-radius:999px;border:3px solid var(--black);box-shadow:4px 4px 0 var(--deep);transform:rotate(-6deg);animation:bobby 3s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:26px;bottom:-13px;width:16px;height:16px;background:#dbe8ff;border-right:3px solid var(--black);border-bottom:3px solid var(--black);transform:rotate(45deg) skew(10deg,10deg)}
+@keyframes bobby{50%{transform:rotate(-6deg) translateY(-6px)}}
+
+/* ===== work browser, popup, solo ===== */
+[hidden]{display:none!important}
+.hero p.open{margin:22px 0 0;font-size:16px;color:var(--sky);max-width:460px;font-weight:700}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+.mode button{font:inherit;text-align:left;cursor:pointer;background:var(--panel2);color:var(--text);border:3px solid var(--edge);border-radius:28px;padding:20px 26px;box-shadow:6px 6px 0 var(--deep);transition:.15s;display:flex;flex-direction:column;gap:2px}
+.mode button b{font:700 30px var(--display);text-transform:lowercase;color:#fff}
+.mode button span{color:var(--muted);font-size:16px}
+.mode button:hover{transform:translate(-2px,-3px)}
+.mode button.on{background:var(--blue);border-color:var(--bright);box-shadow:6px 6px 0 var(--black)}
+.mode button.on span{color:#e3edff}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{font:600 17px var(--display);padding:9px 22px;border:3px solid var(--edge);border-radius:999px;background:var(--panel2);color:var(--sky);cursor:pointer;box-shadow:4px 4px 0 var(--deep);transition:.12s}
+.cats button i{font-style:normal;opacity:.7;margin-left:8px;font-size:13px}
+.cats button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}
+.cats button.on{background:var(--blue);color:#fff;border-color:var(--bright)}
+.cat-note{color:var(--muted);margin-bottom:30px;font-size:18px;max-width:640px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.proj,.ex{cursor:pointer}
+.ex{background:var(--panel2);border:3px solid var(--edge);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--deep);display:flex;flex-direction:column;transition:.15s}
+.ex:hover{transform:translate(-3px,-5px) rotate(-.6deg);box-shadow:11px 11px 0 var(--blue)}
+.ex:focus-visible,.proj:focus-visible{outline:4px solid var(--sky);outline-offset:4px}
+.ex .p-img{display:block;aspect-ratio:16/10}
+.proj .p-img{display:block}
+.ex-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ex-body h3{font:700 26px/1.05 var(--display);text-transform:lowercase;color:#fff}
+.ex-body .tg{color:var(--sky);font-weight:800;font-size:15px}
+.ex-body p{color:var(--muted);font-size:15.5px;flex:1}
+.more{font:600 15px var(--display);color:var(--bright)}
+.proj .p-foot .more{margin-left:auto}
+.pop{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.crow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--black);border:2px solid var(--edge);border-radius:20px;padding:12px 16px;margin-top:12px}
+.crow small{font:600 14px var(--display);color:var(--sky);width:70px}
+.crow b{font:700 15px var(--mono);color:#fff;flex:1;min-width:150px;overflow-wrap:anywhere}
+@media(max-width:600px){.crow small{width:auto}.crow b{font-size:13.5px;min-width:0;white-space:nowrap;flex:1 1 calc(100% - 80px)}}
+.crow .btn{font-size:14px;padding:8px 18px;box-shadow:3px 3px 0 var(--deep)}
+.crow .btn.copied{background:#1fbf6a;border-color:#3dff8b}
+/* popup */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;background:rgba(2,4,10,.94);overflow-y:auto}
+.modal.open{display:flex}
+.m-card{position:relative;width:100%;max-width:880px;background:var(--panel2);border:3px solid var(--bright);border-radius:34px;box-shadow:10px 10px 0 var(--deep);overflow:hidden;animation:pop .3s ease both}
+.m-x{position:absolute;top:16px;right:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:3px solid var(--black);background:var(--sky);color:var(--black);font:600 26px/1 var(--display);cursor:pointer;display:grid;place-items:center}
+.m-x:hover{background:#fff}
+.m-img{aspect-ratio:16/9;position:relative;background-color:var(--deep);border-bottom:3px solid var(--edge);overflow:hidden}
+.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-img.vid{aspect-ratio:16/10}
+.m-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.m-img b{position:absolute;inset:0;display:grid;place-items:center;font:700 38px var(--display);text-transform:lowercase;color:#fff;text-align:center;padding:20px}
+.m-thumbs{display:flex;gap:10px;padding:14px 34px 0;overflow-x:auto;scrollbar-width:thin}
+.m-th{flex:0 0 auto;position:relative;width:132px;aspect-ratio:16/9;border-radius:14px;border:3px solid var(--edge);background:var(--black);overflow:hidden;cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.m-th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7;transition:opacity .2s}
+.m-th span{position:absolute;left:6px;bottom:4px;font:700 12px var(--display);color:#fff;text-shadow:0 1px 3px #000;text-transform:lowercase}
+.m-th:hover{transform:translateY(-2px)}.m-th:hover img,.m-th.on img{opacity:1}
+.m-th.on{border-color:var(--bright)}
+@media(max-width:600px){.m-thumbs{padding:12px 18px 0}.m-th{width:104px}}
+.m-body{padding:28px 34px 30px}
+.m-body h3{font:700 42px/1.05 var(--display);text-transform:lowercase;color:#fff;margin:14px 0 10px}
+.m-body>p{color:var(--muted);font-size:18.5px;max-width:680px}
+.m-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin-top:26px}
+.m-grid h4{font:700 18px var(--display);color:var(--bright);margin-bottom:10px;text-transform:lowercase}
+.m-list{list-style:none}
+.m-list li{position:relative;padding:8px 0 8px 28px;border-top:1px dashed #1c47c966;font-weight:700;font-size:16px}
+.m-list li::before{content:"♡";position:absolute;left:0;top:7px;color:var(--bright)}
+.m-grid.one{grid-template-columns:1fr}.m-grid.one .metrics{max-width:340px}
+.m-stack{font:400 13.5px/1.7 var(--mono);color:#8fa3cf}
+.m-contact{border-top:3px dashed var(--edge);padding:26px 34px 32px;background:var(--panel)}
+.m-contact h4{font:700 28px var(--display);text-transform:lowercase;color:#fff}
+.m-contact p{color:var(--muted);margin-top:4px;font-size:16.5px}
+/* solo band */
+.solo{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;background:var(--panel2);border:3px solid var(--bright);border-radius:38px;box-shadow:10px 10px 0 var(--deep);padding:46px}
+.solo h2{font-size:clamp(34px,4.4vw,58px);margin-bottom:18px}
+.solo h2 em{font-style:normal;color:var(--bright)}
+.solo p{color:var(--muted);font-size:18.5px;max-width:560px}
+.solo-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.solo-list li{font:600 15px var(--display);padding:7px 16px;border:2px solid var(--edge);border-radius:999px;background:var(--black);color:var(--sky)}
+.quote{background:var(--black);border:3px dashed var(--edge);border-radius:28px;padding:26px}
+.quote h3{font:700 30px var(--display);text-transform:lowercase;color:#fff}
+.quote p{font-size:16px;margin-top:4px}
+/* profile header */
+.brand img{width:36px;height:36px;border-radius:50%;border:3px solid var(--bright);object-fit:cover;display:block;transform:none}
+.profile{padding-top:64px;background:var(--black);position:relative;z-index:3}
+.p-banner{height:clamp(170px,26vw,310px);position:relative;overflow:hidden;border-bottom:3px solid var(--edge)}
+.p-banner img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.p-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(2,4,10,.8))}
+.p-main{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-80px;padding-bottom:44px;position:relative;z-index:2}
+.p-avatar{width:160px;height:160px;border-radius:50%;border:5px solid var(--bright);box-shadow:0 0 0 6px var(--black),9px 9px 0 6px var(--deep);overflow:hidden;background:var(--deep)}
+.p-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.p-name{font:700 clamp(46px,6vw,72px)/1 var(--display);text-transform:lowercase;margin-top:22px;color:#fff;letter-spacing:-.01em}
+.p-role{color:var(--sky);font-weight:800;margin-top:8px;font-size:18px}
+.p-links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.chip-link{font:600 16px var(--display);cursor:pointer;color:#fff;background:var(--panel2);border:3px solid var(--edge);border-radius:999px;padding:10px 24px;box-shadow:4px 4px 0 var(--deep);transition:.12s;display:inline-block}
+.chip-link:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep);border-color:var(--bright)}
+.chip-link.copied{background:#1fbf6a;border-color:#3dff8b}
+.portrait img{object-position:center}
+.p-links{gap:20px;margin-top:26px;padding-bottom:26px}
+.icon-btn{position:relative;width:72px;height:72px;border-radius:24px;background:var(--black);border:3px solid var(--bright);box-shadow:5px 5px 0 var(--deep);display:grid;place-items:center;cursor:pointer;transition:.12s;color:var(--bright);padding:0}
+.icon-btn svg{width:36px;height:36px;fill:currentColor;display:block}
+.icon-btn:hover,.icon-btn:focus-visible{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--deep);background:var(--blue);color:var(--black);outline:none}
+.icon-btn::after{content:attr(data-tip);position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--panel2);border:2px solid var(--edge);border-radius:999px;padding:4px 14px;font:600 14px var(--display);color:#fff;opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.icon-btn:hover::after,.icon-btn:focus-visible::after{opacity:1}
+.stud,.stud.band,.grid-bg{background-image:none!important}
+/* live background */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(26,92,255,.22),rgba(26,92,255,0) 65%);will-change:transform;animation:drift 40s ease-in-out infinite alternate}
+.orbs i:nth-child(1){left:-20vmax;top:-15vmax}
+.orbs i:nth-child(2){right:-25vmax;top:25vh;animation-duration:52s;animation-delay:-14s}
+.orbs i:nth-child(3){left:15vw;bottom:-35vmax;animation-duration:46s;animation-delay:-28s}
+@keyframes drift{to{transform:translate3d(12vmax,8vmax,0) scale(1.15)}}
+.glow{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;background:radial-gradient(circle,rgba(80,140,255,.22),rgba(80,140,255,0) 65%);pointer-events:none;z-index:0;opacity:0;will-change:transform;transition:opacity .3s}
+.profile,.hero,section{position:relative;z-index:1}
+.profile{background:transparent}
+.hero{background-color:transparent}
+.alt{background-color:rgba(7,12,24,.5)}
+.icon-btn.copied::after{content:"copied ♡";opacity:1;background:#1fbf6a;border-color:#3dff8b;color:var(--black)}
+@media(max-width:980px){.mode,.solo,.m-grid{grid-template-columns:1fr}.cards3{grid-template-columns:1fr 1fr}.solo{padding:28px}.m-body{padding:24px 22px}.m-contact{padding:24px 22px 28px}.m-body h3{font-size:34px}}
+@media(max-width:640px){.cards3{grid-template-columns:1fr}.modal{padding:16px 10px}}
+
+@media(max-width:980px){
+  .bar nav{display:none}
+  .bar .long{display:none}.bar .short{display:inline}
+  .hero-grid,.about,.show{grid-template-columns:1fr}
+  .stage{padding:0 0 60px 0}.f-model{right:0}
+  .disc,.work,.cards{grid-template-columns:1fr}
+  .proj.feat,.proj.feat:nth-child(even){flex-direction:column}
+  .proj.feat .p-img,.proj.feat:nth-child(even) .p-img{min-height:220px;border:0;border-bottom:3px solid var(--edge)}
+  .pipe{grid-template-columns:1fr 1fr}.pstep{margin:-3px 0 0 -3px}
+  .wrap{padding:0 20px}section{padding:76px 0}
+  .portrait{max-width:340px}
+  .sbody{grid-template-columns:110px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="bar"><div class="wrap">
+  <a href="#top" class="brand"><img src="assets/pfp.webp" alt=""><span data-c="brand">emtraz</span></a>
+  <nav><a href="#craft">Craft</a><a href="#code">Code</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
+  <a href="#contact" class="btn"><span class="long">Get in contact with me</span><span class="short">Contact</span></a>
+</div></header>
+
+<header class="profile" id="top">
+  <div class="p-banner"><img src="assets/banner.webp" alt=""></div>
+  <div class="wrap p-main">
+    <div class="p-avatar"><img src="assets/pfp.webp" alt="emtraz profile picture"></div>
+    <div class="p-name">emtraz</div>
+    <div class="p-role">full-stack roblox developer ♡</div>
+    <div class="p-links">
+      <button class="icon-btn" data-copy="emtrazaltaccount" data-icon data-tip="click to copy my discord" aria-label="Copy Discord username emtrazaltaccount">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+      </button>
+      <a class="icon-btn" href="mailto:larpodontist@gmail.com" data-tip="larpodontist@gmail.com" aria-label="Email larpodontist@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="hero stud" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><b></b>full-stack roblox developer ♡</div>
+      <h1 class="disp">I script it.<br><span class="k">I model it.</span><br><span class="o">I design it.</span></h1>
+      <p data-c="tagline">One developer for the whole game. I build the <b>Luau systems</b>, the <b>3D models</b> and the <b>UI</b>, so nothing gets lost between people.</p>
+      <div class="cta"><a href="#work" class="btn">See my work</a><a href="#contact" class="btn ghost">Get in contact with me</a></div>
+      <p class="open">♡ open for solo game commissions · prices are negotiable, dm me to inquire</p>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="bubble">hi hi! ♡</div>
+      <div class="studio">
+        <div class="tbar"><i></i><i></i><i></i><span>MyGame — Roblox Studio</span></div>
+        <div class="tabs"><span class="on">Combat.server.lua</span><span>ShopUI.client.lua</span><span>Map</span></div>
+        <div class="sbody">
+          <div class="explorer">
+            <small>EXPLORER</small>
+            <div>▾ Workspace</div><div class="l1">Map</div><div class="l1">Spawns</div>
+            <div>▾ ServerScriptService</div><div class="l1 act">Combat</div><div class="l1">DataService</div>
+            <div>▾ ReplicatedStorage</div><div class="l1">Shared</div>
+            <div>▾ StarterGui</div><div class="l1">Shop</div><div class="l1">HUD</div>
+          </div>
+          <div class="editor"><div class="code lua" id="heroCode"></div></div>
+        </div>
+        <div class="out"><b>●</b> [Server] Combat loaded · DataStore saved 42 profiles · 0 errors</div>
+      </div>
+      <div class="float f-ui"><h5>Interface <span>UI</span></h5><div class="b1"><i></i></div><div class="r"><span></span><span></span><span></span></div></div>
+      <div class="float f-model"><h5>Modeling <span>3D</span></h5>
+        <svg viewBox="0 0 160 64" fill="none" stroke="#7fb0ff" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M20 22 L52 10 L84 22 L52 34 Z" fill="#3d7bff"/><path d="M20 22 L52 34 L52 60 L20 48 Z" fill="#1a5cff"/><path d="M52 34 L84 22 L84 48 L52 60 Z" fill="#0a2680"/>
+          <path d="M96 38 L116 30 L136 38 L116 46 Z" fill="#7fb0ff"/><path d="M96 38 L116 46 L116 62 L96 54 Z" fill="#1a5cff"/><path d="M116 46 L136 38 L136 54 L116 62 Z" fill="#02040a"/>
+        </svg></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</div>
+
+<section id="craft"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="tagline">The full stack</div><h2 class="disp">Three skills,<br><em>one person.</em></h2></div>
+  <p>Most projects need a scripter, a modeler and a UI designer. You get all three, and they actually fit together.</p></div>
+  <div class="disc">
+    <div class="d-card reveal"><div class="d-top"><small>01 / CODE</small><h3 class="disp">Scripting</h3>
+      <svg viewBox="0 0 84 84" fill="none" stroke="#7fb0ff" stroke-width="4"><path d="M30 24 L12 42 L30 60M54 24 L72 42 L54 60M48 16 L36 68"/></svg></div>
+      <div class="d-body"><p>Gameplay that's fast, secure and easy to extend.</p>
+      <ul><li>Server-authoritative combat and abilities</li><li>Inventory, shops and trading</li><li>DataStores with retries and session safety</li><li>Strict, typed, modular Luau</li></ul></div></div>
+    <div class="d-card reveal"><div class="d-top"><small>02 / ASSETS</small><h3 class="disp">Modeling</h3>
+      <svg viewBox="0 0 84 84" fill="none" stroke="#7fb0ff" stroke-width="4" stroke-linejoin="round"><path d="M42 12 L72 26 L72 58 L42 72 L12 58 L12 26 Z M12 26 L42 40 L72 26 M42 40 V72"/></svg></div>
+      <div class="d-body"><p>Assets made to fit your game, not pulled from a toolbox.</p>
+      <ul><li>Props, weapons and characters</li><li>Environments and maps</li><li>Clean topology, UVs and textures</li><li>Optimised for mobile performance</li></ul></div></div>
+    <div class="d-card reveal"><div class="d-top"><small>03 / INTERFACE</small><h3 class="disp">UI design</h3>
+      <svg viewBox="0 0 84 84" fill="none" stroke="#fff" stroke-width="4"><rect x="10" y="14" width="64" height="56"/><path d="M10 30 H74M22 46 H44M22 58 H34"/></svg></div>
+      <div class="d-body"><p>Interfaces that look good and are clear to use.</p>
+      <ul><li>HUDs, menus and shop screens</li><li>Responsive across phone, tablet and PC</li><li>Tweened, satisfying feedback</li><li>Designed in Figma, built in Studio</li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="code" class="alt grid-bg"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="tagline">Under the hood</div><h2 class="disp">Code that <em>doesn't trust</em><br>the client.</h2></div>
+  <p>A look at how I write gameplay code: typed, validated on the server, and cleaned up properly.</p></div>
+  <div class="show">
+    <div class="points reveal">
+      <div class="pt"><div class="n">01</div><div><h3>Validate everything</h3><p>Every remote checks types, range and rate limits on the server before anything happens.</p></div></div>
+      <div class="pt"><div class="n">02</div><div><h3>Strict typing</h3><p>Typed Luau catches bugs before players do and keeps big codebases readable.</p></div></div>
+      <div class="pt"><div class="n">03</div><div><h3>No leaks</h3><p>Connections and per-player state are cleaned up when players leave.</p></div></div>
+      <div class="pt"><div class="n">04</div><div><h3>Easy to extend</h3><p>Small modules with clear jobs, so adding a feature doesn't break three others.</p></div></div>
+    </div>
+    <div class="studio big reveal">
+      <div class="tbar"><i></i><i></i><i></i><span>ServerScriptService / Combat.server.lua</span></div>
+      <div class="editor"><div class="code lua" id="bigCode"></div></div>
+      <div class="out"><b>●</b> Output · no warnings</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="tagline">Portfolio</div><h2 class="disp">See my <em>work</em></h2></div>
+  <p>Two ways to look around: the games I've worked on, or smaller examples of what I can build. Click anything to see more.</p></div>
+  <div class="mode reveal">
+    <button class="on" data-m="projects"><b>projects</b><span>the games I've worked on</span></button>
+    <button data-m="examples"><b>work examples</b><span>full-stack, ui, modeling &amp; scripting showcases</span></button>
+  </div>
+  <div class="work" id="panel-projects"></div>
+  <div id="panel-examples" hidden>
+    <div class="cats" id="cats"></div>
+    <p class="cat-note" id="cat-note"></p>
+    <div class="cards3" id="ex-grid"></div>
+  </div>
+</div></section>
+
+<section id="solo" class="alt grid-bg"><div class="wrap">
+  <div class="solo reveal">
+    <div>
+      <div class="tagline">Solo games</div>
+      <h2 class="disp">need a whole game? <em>i've got you ♡</em></h2>
+      <p>I can build complete games all on my own, from the first prototype to launch: scripting, models, UI, saving and monetisation, all by one person. Prices are negotiable and depend on the scope, so dm me on Discord or email me to inquire and we'll work something out.</p>
+      <ul class="solo-list"><li>scripting &amp; systems</li><li>3d models &amp; environments</li><li>ui &amp; menus</li><li>saving &amp; monetisation</li><li>testing &amp; launch</li></ul>
+    </div>
+    <div class="quote">
+      <h3>ask for a quote ♡</h3>
+      <p>Tell me your idea, the scope and a rough deadline. Prices are negotiable.</p>
+      <div class="crow"><small>discord</small><b>emtrazaltaccount</b><button class="btn" data-copy="emtrazaltaccount">copy</button></div>
+      <div class="crow"><small>email</small><b>larpodontist@gmail.com</b><a class="btn" href="mailto:larpodontist@gmail.com?subject=Solo%20game%20inquiry">send</a><button class="btn ghost" data-copy="larpodontist@gmail.com">copy</button></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="m-card"><button class="m-x" aria-label="Close">×</button><div id="m-content"></div></div>
+</div>
+
+<section id="process" class="band stud"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="tagline">Process</div><h2 class="disp">Idea to <em>launch</em></h2></div>
+  <p>Because I do every part, there are no handoffs and no waiting on other people.</p></div>
+  <div class="pipe reveal">
+    <div class="pstep"><div class="n">01</div><h3>Design</h3><p>We agree scope, look and feel. I sketch the UI and plan the systems.</p><span class="tag">Figma · planning</span></div>
+    <div class="pstep"><div class="n">02</div><h3>Model</h3><p>I build the assets and environments and bring them into Studio.</p><span class="tag">Blender · Studio</span></div>
+    <div class="pstep"><div class="n">03</div><h3>Script</h3><p>I wire up the gameplay and connect it to the UI, testing as I go.</p><span class="tag">Luau · playtests</span></div>
+    <div class="pstep"><div class="n">04</div><h3>Ship</h3><p>Optimise, polish, hand over clean documented work, and support launch.</p><span class="tag">Profiling · docs</span></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="portrait stud reveal"><img src="assets/pfp.webp" alt="emtraz profile picture"></div>
+  <div class="reveal">
+    <div class="tagline">About</div>
+    <h2 class="disp">Hi, I'm <em data-c="name">emtraz</em></h2>
+    <p data-c="bio">I'm a full-stack Roblox developer. I script, model and design UI, and I like owning a feature from first sketch to final polish. I've worked on Dress My Room, A Very Deep Pool and The Pit.</p>
+    <div class="facts">
+      <div><b>Focus</b>Scripting · Modeling · UI</div>
+      <div><b>Worked on</b>Dress My Room · A Very Deep Pool · The Pit</div>
+      <div><b>Availability</b>Open to commissions</div>
+    </div>
+    <div class="tools"><span>Roblox Studio</span><span>Luau</span><span>Blender</span><span>Figma</span><span>Rojo</span><span>Git</span></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact alt stud"><div class="wrap">
+  <h2 class="disp reveal">Got a game?<br><span style="color:var(--bright)">Get in contact with me.</span></h2>
+  <p class="lead">Tell me what you're making and what you need: scripting, models, UI, or all three. I'll get back to you.</p>
+  <div class="cards">
+    <div class="cc reveal"><small>Discord</small><div class="val">emtrazaltaccount</div>
+      <div class="acts"><button class="btn" data-copy="emtrazaltaccount">Copy username</button></div></div>
+    <div class="cc reveal"><small>Email</small><div class="val">larpodontist@gmail.com</div>
+      <div class="acts"><a class="btn" href="mailto:larpodontist@gmail.com">Send email</a><button class="btn ghost" data-copy="larpodontist@gmail.com">Copy</button></div></div>
+  </div>
+  <div class="foot"><span>© <span id="yr"></span> <span data-c="name">emtraz</span></span><span>Not affiliated with Roblox Corporation.</span></div>
+</div></section>
+
+<script>
+/* ====== EDIT YOUR CONTENT HERE ====== */
+// roles: any of "Scripting", "Modeling", "UI". featured:true = big card. Add real screenshots in img.
+const PROJECTS = [
+  { title:"Dress My Room", featured:true, roles:["Scripting","Modeling","UI"],
+    desc:"A Roblox game I worked on as part of the team.",
+    stack:"Luau · Blender · Figma", link:"https://www.roblox.com/games/97346690830559",
+    img:"assets/work/dress-my-room.webp", imgs:[["assets/work/dress-my-room.webp","cover"],["assets/work/dress-my-room-styles.webp","styles"]] },
+  { title:"A Very Deep Pool", featured:true, roles:["Scripting","UI"],
+    desc:"A Roblox pool hangout game that peaked at 4.1k concurrent players.",
+    stack:"Luau · Figma", metrics:[["4.1k","Peak CCU"]], link:"https://www.roblox.com/games/16539629369",
+    img:"assets/work/very-deep-pool.webp", imgs:[["assets/work/very-deep-pool.webp","cover"],["assets/work/very-deep-pool-slides.webp","slides"]] },
+  { title:"The Pit", featured:true, roles:["Scripting","Modeling","UI"],
+    desc:"A dark, moody game with a souls-like feel.",
+    stack:"Luau · Blender · Figma", link:"#",
+    img:"assets/work/the-pit.webp", imgs:[["assets/work/the-pit.webp","last stand"],["assets/work/the-pit-cabin.webp","cabin"],["assets/work/the-pit-beast.webp","the beast"]] }
+];
+const CONTACT = { discord:"emtrazaltaccount", email:"larpodontist@gmail.com" };
+const CATS = {
+  fullstack:{label:"full-stack", note:"Whole features built end to end: the scripts, the models and the UI, all together."},
+  ui:{label:"ui", note:"Interfaces that look good, scale to every device and feel nice to use."},
+  modeling:{label:"modeling", note:"Assets and environments made to fit a game and optimised for Roblox."},
+  scripting:{label:"scripting", note:"Clean, secure and easy-to-extend Luau systems."}
+};
+// Each example: title, tag, desc, roles, includes[], stack, img (add screenshots from Studio later)
+const EXAMPLES = {
+  fullstack:[
+    { title:"Fishing mini game", tag:"cast, reel and collect", roles:["Scripting","Modeling","UI"],
+      desc:"A cosy fishing loop: cast, wait for the bite, then fight the fish without snapping the line.",
+      includes:["Cast power and bite timing","Line-tension fight that can snap","15 catches in 4 rarities, five of them jokes","Catch journal","Lake, dock and R6 animations","Server decides every catch"],
+      stack:"Luau · DataStore",
+      img:"assets/work/fishing.webp", video:"assets/work/fishing.mp4", ar:"1280/720" },
+    { title:"Desert heatwave & camera effects", tag:"atmosphere you can feel", roles:["Scripting","Modeling","UI"],
+      desc:"Your heat climbs in the sun and drops in shade or water. There is no meter: the screen tells you.",
+      includes:["Shimmer, blur, sway and sun glare that grow with heat","Shade found by checking the real sun direction","Oasis that cools you fast","Overheat, collapse and wake at the last safe spot","Wind-blown dust, mirages and footprints","Ruins, obelisks, rocks, palms and reeds modelled in Blender","Quality steps down if frame rate drops"],
+      stack:"Luau · Lighting & post-processing · Blender",
+      img:"assets/work/desert-heatwave.webp", video:"assets/work/desert-heatwave.mp4", ar:"1280/720" },
+    { title:"Souls-like combat arena", tag:"tight, weighty fights", roles:["Scripting","Modeling","UI"],
+      desc:"An original boss, the Bell Warden, in a ruined abbey at dusk.",
+      includes:["Five boss attacks and a second phase","Light and heavy attacks, block, roll, stamina and lock-on","Guard break and boss stagger","Abbey, boss, armour and weapons modelled in Blender","Thin health, stamina and boss bars, no text","Every hit decided by the server"],
+      stack:"Luau · Blender",
+      img:"assets/work/souls-arena.webp", video:"assets/work/souls-arena.mp4", ar:"1280/720" }
+  ],
+  ui:[
+    { title:"Cozy kit", tag:"furniture catalog & bubble inventory", roles:["UI"],
+      desc:"A soft, rounded menu set for a cozy game: a furniture catalog with tabs and a bubble-style inventory, with selected, hover and long-name states, laid out for desktop and phone.",
+      includes:["Furniture catalog with category tabs and item cards","Bubble inventory with a featured item pedestal","Selected, hover and long-name states","Coin counter and colour swatches","Separate desktop and phone layouts"],
+      stack:"Figma-style mockup · Roblox fonts (Fredoka One, Nunito)",
+      img:"assets/work/cozy-kit-desktop.webp", imgs:[["assets/work/cozy-kit-desktop.webp","desktop"],["assets/work/cozy-kit-phone.webp","phone"]],
+      live:"demo/ui/cozy-kit-v2.html", liveLabel:"open interactive mockup" },
+    { title:"Dark souls kit", tag:"inventory, stats and a quiet hud", roles:["UI"],
+      desc:"A dark, engraved inventory and stat screen plus a minimal combat HUD with thin health, focus and stamina bars, item slots and a boss bar.",
+      includes:["Inventory grid with item detail and stats","Thin HUD bars with trailing damage","Equipped item slots and soul counter","Boss health bar","Desktop and phone layouts"],
+      stack:"Figma-style mockup · Roblox fonts (Garamond, Fondamento)",
+      img:"assets/work/souls-kit-desktop.webp", imgs:[["assets/work/souls-kit-desktop.webp","menu"],["assets/work/souls-kit-hud.webp","hud"],["assets/work/souls-kit-phone.webp","phone"]],
+      live:"demo/ui/souls-kit-v2.html", liveLabel:"open interactive mockup" },
+    { title:"Deepwoken kit", tag:"stat sheet, hotbar, hp & stamina", roles:["UI"],
+      desc:"A parchment-and-ink stat sheet with a talent panel and hotbar, plus health and stamina bars with a ghost bar that trails behind damage. Stamina sits directly under health, where players look for it.",
+      includes:["Stat sheet with attributes and talents","Hotbar with keybinds","HP and stamina bars with a ghost (trailing) bar","Damage pop-ups","Desktop and phone layouts"],
+      stack:"Figma-style mockup · Roblox fonts (Merriweather, Grenze Gotisch)",
+      img:"assets/work/deepwoken-kit-desktop.webp", imgs:[["assets/work/deepwoken-kit-desktop.webp","desktop"],["assets/work/deepwoken-kit-phone.webp","phone"]],
+      live:"demo/ui/deepwoken-kit-v2.html", liveLabel:"open interactive mockup" }
+  ],
+  modeling:[
+    { title:"Stylised weapon pack", tag:"five weapons on a rack", roles:["Modeling"],
+      desc:"Five weapons in one forged, hand-made style: a longsword with a diamond-section blade, a bearded axe, twin seaxes, a leaf spear and a painted round shield.",
+      includes:["Longsword: diamond cross-section, fuller, tapered guard, leather grip","Bearded axe with iron langets and cloth binding","Twin seaxes on a draped crate","Leaf spear with ringed socket and tassel","Plank shield with riveted rim and boss"],
+      stack:"PBR materials · real-time preview",
+      img:"assets/work/weapons-hero.webp", imgs:[["assets/work/weapons-hero.webp","hero"],["assets/work/weapons-front.webp","front"],["assets/work/weapons-side.webp","side"],["assets/work/weapons-close.webp","close"]],
+      live:"demo/models/weapon-pack-v2.html", liveLabel:"open 3d viewer" },
+    { title:"Desert ruins kit", tag:"columns, arches and sand", roles:["Modeling"],
+      desc:"A sun-bleached ruin built from kit pieces: fluted columns, a voussoir arch, a collapsing wall, worn stairs, urns and a canvas awning, half-buried in dunes.",
+      includes:["Fluted column drums and a fallen capital","Arch with keystone and running-bond wall","Worn stairs, urns and rubble","Sagging canvas awning","Day, night and storm lighting"],
+      stack:"PBR materials · real-time preview",
+      img:"assets/work/ruins-hero.webp", imgs:[["assets/work/ruins-hero.webp","hero"],["assets/work/ruins-front.webp","front"],["assets/work/ruins-side.webp","side"],["assets/work/ruins-close.webp","close"]],
+      live:"demo/models/desert-ruins-v2.html", liveLabel:"open 3d viewer" },
+    { title:"Cozy room furniture set", tag:"a whole room, one style", roles:["Modeling"],
+      desc:"Eight furniture and decor pieces in one soft pastel style, arranged as a real room: bed in the corner, sofa under the window facing the rug, reading chair, bookshelf and plant.",
+      includes:["Bed, sofa and armchair","Floor lamp, bookshelf and side table","Knit rug and potted plant","Shared pastel palette and fabric materials","Furnished preview room"],
+      stack:"PBR materials · real-time preview",
+      img:"assets/work/cozy-hero.webp", imgs:[["assets/work/cozy-hero.webp","hero"],["assets/work/cozy-front.webp","front"],["assets/work/cozy-side.webp","side"],["assets/work/cozy-close.webp","close"]],
+      live:"demo/models/cozy-furniture-v2.html", liveLabel:"open 3d viewer" }
+  ],
+  scripting:[
+    { title:"Dual-seax combat", tag:"combo, dash, dodge", roles:["Scripting","Animation"],
+      desc:"An original dual-seax fighting set for R6, with two original daggers, Rime and Wake, and hit reactions that read from every direction.",
+      includes:["3-hit combo, dash attack, and a dodge that flows into the combo","Directional hit reactions with hitstop","Blade trails, sparks and a shockwave on heavy hits","Server-authoritative combat with client prediction (Server Authority, Input Action System)","Two original daggers, Rime and Wake"],
+      stack:"Luau · custom R6 pose solver · KeyframeSequences",
+      img:"assets/work/seax-combat.webp", video:"assets/work/seax-combat.mp4", ar:"1280/800" },
+    { title:"Vitals ragdoll", tag:"every hit lands somewhere", roles:["Scripting","UI"],
+      desc:"Fists and a pistol that hurt the body part they actually hit, and a body that gives way because of it.",
+      includes:["Damage by body part","Bleeding and pulse","Ragdoll falls","Text-free R6 injury view","Server-owned damage"],
+      stack:"Luau · physics constraints",
+      img:"assets/work/vitals-ragdoll.webp", video:"assets/work/vitals-ragdoll.mp4", ar:"1632/800" },
+    { title:"Parkour movement", tag:"wall-run, momentum, flow", roles:["Scripting"],
+      desc:"A momentum-based parkour course.",
+      includes:["Wall-running","Speed read-out","Speed lines and camera feel"],
+      stack:"Luau",
+      img:"assets/work/parkour.webp", video:"assets/work/parkour.mp4", ar:"1280/720" }
+  ]
+};
+const CONTENT = { brand:"emtraz", name:"emtraz" };
+const TICKER = ["Scripting","Modeling","UI design","Systems","Environments","Interfaces","Luau","Blender","Figma"];
+const HERO_CODE = `--!strict
+local COOLDOWN = 0.45
+local lastHit: {[Player]: number} = {}
+
+Remote.OnServerEvent:Connect(function(player, id)
+  if typeof(id) ~= "number" then return end
+  if os.clock() - (lastHit[player] or 0) < COOLDOWN then
+    return
+  end
+  lastHit[player] = os.clock()
+  Combat.applyDamage(id, 25)
+end)`;
+const BIG_CODE = `--!strict
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Combat = require(script.Parent.CombatService)
+local Remote = ReplicatedStorage.Remotes.Attack
+
+local COOLDOWN = 0.45
+local lastAttack: {[Player]: number} = {}
+
+-- never trust the client: validate type, rate and range
+Remote.OnServerEvent:Connect(function(player: Player, targetId: unknown)
+  if typeof(targetId) ~= "number" then
+    return
+  end
+
+  local now = os.clock()
+  if now - (lastAttack[player] or 0) < COOLDOWN then
+    return
+  end
+  lastAttack[player] = now
+
+  local target = Combat.resolveTarget(player, targetId)
+  if target and Combat.inRange(player, target) then
+    Combat.applyDamage(target, Combat.damageFor(player))
+  end
+end)
+
+-- clean up per-player state
+Players.PlayerRemoving:Connect(function(player: Player)
+  lastAttack[player] = nil
+end)`;
+/* ==================================== */
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('[data-c]').forEach(el=>{const v=CONTENT[el.dataset.c];if(v)el.textContent=v});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function lua(src){
+  const re=/(--[^\n]*)|("[^"\n]*")|\b(local|function|if|then|end|return|not|and|or|for|in|do|else|elseif)\b|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)(?=\()/g;
+  let n=0;
+  return esc(src).split('\n').map(line=>{
+    n++;
+    const h=line.replace(re,(m,c,s,k,num,f)=>c?`<span class="tk-c">${c}</span>`:s?`<span class="tk-s">${s}</span>`:k?`<span class="tk-k">${k}</span>`:num?`<span class="tk-n">${num}</span>`:`<span class="tk-f">${f}</span>`);
+    return `<span class="ln">${n}</span>${h}`;
+  }).join('\n');
+}
+document.getElementById('heroCode').innerHTML=lua(HERO_CODE);
+document.getElementById('bigCode').innerHTML=lua(BIG_CODE);
+document.getElementById('tick').innerHTML=TICKER.map(t=>`<span>${esc(t)}</span><span><em>♡</em></span>`).join('').repeat(4);
+
+/* sparkles and hearts */
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z"/></svg>';
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 22C-5 10 3-2 12 6C21-2 29 10 12 22Z"/></svg>';
+const SPARKS={
+  '.hero':[[STAR,5,22,34,0],[HEART,46,18,22,.8],[STAR,52,60,18,1.4],[HEART,3,70,26,2],[STAR,94,16,26,.4],[STAR,96,88,20,1.1]],
+  '#craft':[[STAR,92,6,30,0],[HEART,4,10,22,1],[STAR,96,60,18,1.8]],
+  '#about':[[HEART,50,8,26,0],[STAR,94,12,30,1.2],[STAR,4,86,22,.6]],
+  '#contact':[[STAR,90,10,40,0],[HEART,78,40,26,1],[STAR,6,14,24,1.6],[HEART,92,78,22,.5],[STAR,60,8,18,2]]
+};
+Object.entries(SPARKS).forEach(([sel,list])=>{const host=document.querySelector(sel);if(!host)return;
+  list.forEach(([svg,x,y,s,d],i)=>{const el=document.createElement('span');el.className='spark';el.setAttribute('aria-hidden','true');
+    el.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:-${d}s;${svg===HEART?'color:#4d8dff':''}`;el.innerHTML=svg;host.appendChild(el)})});
+
+/* ---- work browser: projects / work examples ---- */
+const label=r=>r==='UI'?'UI design':r;
+const chips=roles=>roles.map(r=>`<span class="chip ${r}">${label(r)}</span>`).join('');
+const thumb=(it,n)=>`<span class="p-img stud">${n?`<span class="num">${n}</span>`:''}${it.featured?'<span class="star">Featured</span>':''}${it.img?`${it.featured?`<i class="p-bg" style="background-image:url('${esc(it.img)}')"></i>`:''}<img src="${esc(it.img)}" alt="${esc(it.title)} preview" loading="lazy">`:`<b>${esc(it.title)}</b>`}</span>`;
+
+const panelP=document.getElementById('panel-projects'),panelE=document.getElementById('panel-examples');
+const catBox=document.getElementById('cats'),catNote=document.getElementById('cat-note'),exGrid=document.getElementById('ex-grid');
+
+panelP.innerHTML=PROJECTS.map((p,i)=>`
+  <article class="proj feat" role="button" tabindex="0" data-k="p" data-i="${i}" aria-label="${esc(p.title)}, view details">
+    ${thumb(p,String(i+1).padStart(2,'0'))}
+    <div class="p-body">
+      <div class="chips">${chips(p.roles)}</div>
+      <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+      <div class="stack">${esc(p.stack)}</div>
+      ${p.metrics?`<div class="metrics">${p.metrics.map(m=>`<div><strong>${esc(m[0])}</strong><span>${esc(m[1])}</span></div>`).join('')}</div>`:''}
+      <div class="p-foot"><span>${p.roles.length>2?'Full stack':esc(p.roles.map(label).join(' · '))}</span><span class="more">view details ♡</span></div>
+    </div>
+  </article>`).join('');
+
+catBox.innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-c="${k}">${c.label}<i>${EXAMPLES[k].length}</i></button>`).join('');
+function setCat(c){
+  catBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  catNote.textContent=CATS[c].note;
+  exGrid.innerHTML=EXAMPLES[c].map((it,i)=>`
+    <article class="ex pop" role="button" tabindex="0" data-k="e" data-c="${c}" data-i="${i}" aria-label="${esc(it.title)}, view details">
+      ${thumb(it,String(i+1).padStart(2,'0'))}
+      <div class="ex-body">
+        <div class="chips">${chips(it.roles)}</div>
+        <h3>${esc(it.title)}</h3><div class="tg">${esc(it.tag)}</div><p>${esc(it.desc)}</p>
+        <span class="more">view details ♡</span>
+      </div>
+    </article>`).join('');
+}
+setCat('fullstack');
+catBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+document.querySelector('.mode').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));
+  panelP.hidden=b.dataset.m!=='projects';panelE.hidden=b.dataset.m!=='examples';
+});
+
+/* ---- detail popup with contact underneath ---- */
+const modal=document.getElementById('modal'),mContent=document.getElementById('m-content');
+let lastFocus=null;
+function contactBlock(title){
+  const subj=encodeURIComponent('Inquiry: '+title);
+  return `<div class="m-contact">
+    <h4>like it? let's talk ♡</h4>
+    <p>I can make this for your game, or build a whole game solo. Prices are negotiable, so dm me or email me to inquire.</p>
+    <div class="crow"><small>discord</small><b>${esc(CONTACT.discord)}</b><button class="btn" data-copy="${esc(CONTACT.discord)}">copy username</button></div>
+    <div class="crow"><small>email</small><b>${esc(CONTACT.email)}</b><a class="btn" href="mailto:${esc(CONTACT.email)}?subject=${subj}">send email</a><button class="btn ghost" data-copy="${esc(CONTACT.email)}">copy</button></div>
+  </div>`;
+}
+function openModal(it,isProject){
+  lastFocus=document.activeElement;
+  mContent.innerHTML=`
+    <div class="m-img stud${it.video?' vid':''}"${it.ar?` style="aspect-ratio:${esc(it.ar)}"`:''}>${it.video?`<video src="${esc(it.video)}" poster="${esc(it.img)}" muted loop playsinline controls preload="none" aria-label="${esc(it.title)} recording"></video>`:it.img?`<img id="m-main" src="${esc(it.img)}" alt="${esc(it.title)} preview">`:`<b>${esc(it.title)}</b>`}</div>
+    ${it.imgs&&it.imgs.length>1?`<div class="m-thumbs" role="list">${it.imgs.map((s,i)=>`<button class="m-th${i?'':' on'}" data-src="${esc(s[0])}" aria-label="${esc(s[1])} view"><img src="${esc(s[0])}" alt="" loading="lazy"><span>${esc(s[1])}</span></button>`).join('')}</div>`:''}
+    <div class="m-body">
+      <div class="chips">${chips(it.roles)}</div>
+      <h3 id="m-title">${esc(it.title)}</h3>
+      <p>${esc(it.desc)}</p>
+      <div class="m-grid${isProject?' one':''}">
+        ${isProject?'':`<div><h4>what's included</h4>
+          <ul class="m-list">${it.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+        <div><h4>built with</h4><div class="m-stack">${esc(it.stack)}</div>
+          ${it.metrics?`<div class="metrics" style="margin-top:14px">${it.metrics.map(m=>`<div><strong>${esc(m[0])}</strong><span>${esc(m[1])}</span></div>`).join('')}</div>`:''}
+          ${it.link&&it.link!=='#'?`<a class="btn" style="margin-top:16px" href="${esc(it.link)}" target="_blank" rel="noopener">play on roblox</a>`:''}
+          ${it.live?`<a class="btn" style="margin-top:16px" href="${esc(it.live)}" target="_blank" rel="noopener">${esc(it.liveLabel||'open live preview')}</a>`:''}</div>
+      </div>
+    </div>
+    ${contactBlock(it.title)}`;
+  modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;
+  modal.querySelector('.m-x').focus();
+}
+modal.addEventListener('click',e=>{const t=e.target.closest('.m-th');if(!t)return;
+  const main=document.getElementById('m-main');if(main)main.src=t.dataset.src;
+  modal.querySelectorAll('.m-th').forEach(b=>b.classList.toggle('on',b===t))});
+function closeModal(){modal.querySelectorAll('video').forEach(v=>v.pause());modal.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+function openFrom(card){
+  if(!card)return;
+  if(card.dataset.k==='p')openModal(PROJECTS[card.dataset.i],true);
+  else openModal(EXAMPLES[card.dataset.c][card.dataset.i],false);
+}
+document.getElementById('work').addEventListener('click',e=>openFrom(e.target.closest('[data-k]')));
+document.getElementById('work').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('[data-k]');if(c&&e.target===c){e.preventDefault();openFrom(c)}
+});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.m-x'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+
+/* copy buttons (work inside the popup too) */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const t=b.dataset.copy,o=b.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(err){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  if(b.hasAttribute('data-icon')){b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1500);return}
+  b.textContent='Copied!';b.classList.add('copied');setTimeout(()=>{b.textContent=o;b.classList.remove('copied')},1500);
+});
+
+/* ---- live background: parallax stars, drifting glow, floating hearts, shooting stars, cursor light ---- */
+(function(){
+  const cv=document.getElementById('fx'),g=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite=matchMedia('(max-width:900px), (pointer:coarse)').matches;
+  const glow=document.querySelector('.glow');
+  let W=0,H=0,stars=[],floaters=[],shoots=[],nextShoot=3,last=performance.now(),t=0,lastDraw=0;
+  const mouse={x:-999,y:-999,gx:-999,gy:-999};
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function build(){
+    stars=Array.from({length:Math.round(W*H/(lite?11000:7000))},()=>{const d=rnd(.15,1);return{x:rnd(0,W),y:rnd(0,H),d,r:rnd(.4,1.4)*(.6+d),p:rnd(0,6.28),s:rnd(.6,2),c:Math.random()<.3?'127,176,255':'220,232,255',big:d>.9&&Math.random()<.5}});
+    floaters=Array.from({length:lite?6:Math.max(10,Math.round(W/110))},()=>({x:rnd(0,W),y:rnd(0,H),s:rnd(7,16),v:rnd(7,20),sw:rnd(10,30),p:rnd(0,6.28),rot:rnd(-.5,.5),heart:Math.random()<.55,a:rnd(.14,.32)}));
+  }
+  function size(){const dpr=lite?1:Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);build()}
+  const sparkle=s=>{g.beginPath();g.moveTo(0,-s);g.quadraticCurveTo(0,0,s,0);g.quadraticCurveTo(0,0,0,s);g.quadraticCurveTo(0,0,-s,0);g.quadraticCurveTo(0,0,0,-s);g.fill()};
+  const heart=s=>{g.beginPath();g.moveTo(0,s*.9);g.bezierCurveTo(-s*1.4,-s*.1,-s*.6,-s*1.1,0,-s*.35);g.bezierCurveTo(s*.6,-s*1.1,s*1.4,-s*.1,0,s*.9);g.fill()};
+  function frame(now){
+    const dt=still?0:Math.min((now-last)/1000,.05);last=now;t+=dt;
+    const sy=window.scrollY;
+    g.clearRect(0,0,W,H);
+    for(const s of stars){
+      const y=(((s.y-sy*s.d*.25)%H)+H)%H,a=(.35+.65*(.5+.5*Math.sin(t*s.s+s.p)))*(.4+.6*s.d);
+      g.fillStyle=`rgba(${s.c},${a})`;
+      if(s.big){g.save();g.translate(s.x,y);sparkle(s.r*3.2);g.restore()}else{g.beginPath();g.arc(s.x,y,s.r,0,6.283);g.fill()}
+    }
+    for(const f of floaters){
+      f.y-=f.v*dt;if(f.y<-30){f.y=H+30;f.x=rnd(0,W)}
+      g.save();g.translate(f.x+Math.sin(t*.5+f.p)*f.sw,f.y);g.rotate(f.rot+Math.sin(t*.4+f.p)*.3);
+      g.fillStyle=`rgba(${f.heart?'61,123,255':'160,200,255'},${f.a})`;f.heart?heart(f.s):sparkle(f.s);g.restore();
+    }
+    nextShoot-=dt;
+    if(nextShoot<=0){nextShoot=rnd(5,10);shoots.push({x:rnd(.1,.9)*W,y:rnd(0,.4)*H,vx:rnd(500,760),vy:rnd(220,360),life:0})}
+    for(let i=shoots.length-1;i>=0;i--){
+      const s=shoots[i];s.life+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;
+      const k=Math.hypot(s.vx,s.vy),tx=s.x-s.vx/k*150,ty=s.y-s.vy/k*150;
+      const gr=g.createLinearGradient(s.x,s.y,tx,ty);gr.addColorStop(0,'rgba(220,232,255,.9)');gr.addColorStop(1,'rgba(127,176,255,0)');
+      g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(tx,ty);g.stroke();
+      if(s.life>1.5||s.x>W+200||s.y>H+200)shoots.splice(i,1);
+    }
+    if(mouse.x>-900&&glow){
+      const k=Math.min(1,dt*6);mouse.gx+=(mouse.x-mouse.gx)*k;mouse.gy+=(mouse.y-mouse.gy)*k;
+      glow.style.transform=`translate3d(${mouse.gx}px,${mouse.gy}px,0)`;glow.style.opacity=1;
+    }
+  }
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mouse.x=e.clientX;mouse.y=e.clientY;if(mouse.gx<-900){mouse.gx=mouse.x;mouse.gy=mouse.y}});
+  addEventListener('resize',()=>{size();if(still)frame(performance.now())});
+  size();
+  if(still)frame(performance.now());
+  else{const loop=n=>{requestAnimationFrame(loop);if(lite&&n-lastDraw<33)return;lastDraw=n;frame(n)};requestAnimationFrame(loop)}
+})();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

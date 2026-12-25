@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>cozy furniture set v2</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {TAARenderPass} from 'three/addons/postprocessing/TAARenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+window.THREE=THREE;window.ADD={EffectComposer,TAARenderPass,GTAOPass,UnrealBloomPass,OutputPass,ShaderPass,RGBELoader,RoomEnvironment,RoundedBoxGeometry,OrbitControls,Sky,mergeGeometries};
+const load=s=>new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)});
+for(const s of ['../engine/textures.js','../engine/engine.js',document.body.dataset.scene])await load(s);
+</script>
+</head>
+<body data-scene="scene-cozy.js"><div class="wrap">
+  <div id="view"><div id="labels"></div><div class="scale">drag to orbit &middot; scroll to zoom</div><div id="stat"></div>
+    <div class="views"><button data-view="hero">hero</button><button data-view="front">front</button><button data-view="side">side</button><button data-view="close">close</button><button id="spin">spin</button></div></div>
+  
+</div></body></html>
